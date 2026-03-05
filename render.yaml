@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: teamflow-mcp
+    runtime: node
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    # Render sets PORT automatically — do not add PORT to envVars here.
+    # Use the Starter plan ($7/mo) or higher to avoid the free tier's
+    # 15-minute inactivity sleep, which causes MCP clients to time out.
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JIRA_BASE_URL
+        sync: false
+      - key: JIRA_EMAIL
+        sync: false
+      - key: JIRA_API_TOKEN
+        sync: false
+      - key: JIRA_PROJECT_KEY
+        sync: false
+      - key: JIRA_ALLOWED_ISSUE_TYPES
+        sync: false
+      - key: PRODUCTBOARD_API_TOKEN
+        sync: false
+      - key: PRODUCTBOARD_NOTE_SOURCE_NAME
+        sync: false
